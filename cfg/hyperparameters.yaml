@@ -1,0 +1,2478 @@
+# Tuned hyperparameters for TDOST.
+#
+# These are the values selected on the validation split and used for the
+# numbers in the paper. The experiment scripts read this file rather than
+# carrying the tables inline, so you can inspect or override a cell without
+# editing code.
+#
+# Layout:
+#   in_domain_har.<method>[<embedding>][<dataset>][<sentence_encoder>][<classifier>]
+#   layout_agnostic_har.<method>[...]
+#   few_shot.<method>[...]
+
+layout_agnostic_har:
+  finetuning:
+    tdost_llm:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+    tdost_llm_temporal:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+    tdost_basic:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+    tdost_temporal:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+  naive:
+    tdost_llm:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+    tdost_llm_temporal:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+    tdost_basic:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+    tdost_temporal:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+few_shot:
+  naive:
+    tdost_llm:
+      aruba:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: aruba
+            emb: tdost_llm
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      cairo:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: cairo
+            emb: tdost_llm
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      kyoto7:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: kyoto7
+            emb: tdost_llm
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      milan:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: milan
+            emb: tdost_llm
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+    tdost_llm_temporal:
+      aruba:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: aruba
+            emb: tdost_llm_temporal
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      cairo:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: cairo
+            emb: tdost_llm_temporal
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      kyoto7:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: kyoto7
+            emb: tdost_llm_temporal
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      milan:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: milan
+            emb: tdost_llm_temporal
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+    tdost_basic:
+      aruba:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: aruba
+            emb: tdost_basic
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      cairo:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: cairo
+            emb: tdost_basic
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      kyoto7:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: kyoto7
+            emb: tdost_basic
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.0005'
+            wd: 1e-05
+      milan:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: milan
+            emb: tdost_basic
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+    tdost_temporal:
+      aruba:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: aruba
+            emb: tdost_temporal
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      cairo:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: cairo
+            emb: tdost_temporal
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+      kyoto7:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: kyoto7
+            emb: tdost_temporal
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.0005'
+            wd: 1e-05
+      milan:
+        all-distilroberta-v1:
+          best_params:
+            batch_size: '64'
+            dataset: milan
+            emb: tdost_temporal
+            encoder_name: all-distilroberta-v1
+            fold: '1'
+            lr: '0.001'
+            wd: '0'
+in_domain_har:
+  finetuning:
+    tdost_llm:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      orange:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              lr: 0.0005
+              wd: 0.0
+    tdost_llm_temporal:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+    tdost_basic:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+    tdost_temporal:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: 1e-05
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0001'
+  naive:
+    tdost_llm:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+    tdost_llm_temporal:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_llm_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+    tdost_basic:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_basic
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+    tdost_temporal:
+      aruba:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: 1e-05
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: aruba
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0'
+      cairo:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.0005'
+              method: finetuning
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: cairo
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      kyoto7:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: kyoto7
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+      milan:
+        all-distilroberta-v1:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: all-distilroberta-v1
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+        sentence-t5-base:
+          bilstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: bilstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.001'
+              method: naive
+              wd: '0.0'
+          convlstm:
+            best_params:
+              batch_size: '64'
+              classifier_model: convlstm
+              dataset: milan
+              emb: tdost_temporal
+              encoder_name: sentence-t5-base
+              fold: '1'
+              lr: '0.0005'
+              method: naive
+              wd: '0.0001'

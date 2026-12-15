@@ -1,0 +1,38 @@
+TDOST — Textual Descriptions Of Sensor Triggers
+Copyright (c) 2025 Megha Thukral, Sourish Gunesh Dhekane, Shruthi K. Hiremath, Harish Haresamudram, Thomas Ploetz
+
+Released under the MIT License; see LICENSE.
+
+----------------------------------------------------------------------------
+Third-party code
+----------------------------------------------------------------------------
+
+HAR/sliding_window.py
+    Windowing helper derived from the `sliding_window` routine published at
+    http://www.johnvinyard.com/blog/?p=268 and widely reused across the
+    activity-recognition literature.
+
+----------------------------------------------------------------------------
+Code deliberately NOT redistributed
+----------------------------------------------------------------------------
+
+The following are other authors' implementations. They are used in the paper
+but  not redistributed; their own sources can be used.
+
+  DeepCASAS (Daniele Liciotti et al.)
+      The raw-event preprocessing step (data.py) and the DeepCASAS baseline.
+      https://github.com/danielelic/deep-casas
+
+  Contrastive Predictive Coding for HAR (Haresamudram et al., IMWUT 2021)
+      The CPC baseline.  https://doi.org/10.1145/3463506
+
+      
+
+----------------------------------------------------------------------------
+Data
+----------------------------------------------------------------------------
+
+No dataset files, derived arrays, embeddings or model checkpoints are included
+in this repository. The CASAS smart-home datasets (Aruba, Milan, Cairo,
+Kyoto7) must be obtained directly from https://casas.wsu.edu/datasets/ under
+their own terms.
